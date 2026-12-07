@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A sustainability capstone on business travel emissions, policy compliance, and Tableau segmentation.">
+<title>Celonis Business Travel Sustainability | Milly Cao</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="project theme-peach">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+<a class="brand" href="../index.html"><span class="mark" aria-hidden="true">M</span>Milly Cao</a>
+<nav aria-label="Main navigation"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav>
+</div></header>
+<main id="main" class="article">
+<a class="back" href="../index.html#work">← Selected work</a>
+<div class="project-intro">
+<div class="kicker">Business analytics · Tableau · Sustainability capstone</div>
+<h1>Celonis Business Travel Sustainability</h1>
+<p>How could Celonis reduce business travel emissions and out-of-policy spending while still supporting customer meetings, events, and collaboration? Our team examined where travel impacts concentrated and which changes were worth testing.</p>
+</div>
+
+<section aria-labelledby="method">
+<h2 id="method">Methodology</h2>
+<p>The team examined trip records by policy status, transportation mode, route, and booking timing. My Tableau analysis grouped trips by business unit and purpose, and used per-traveler measures to compare groups with different numbers of travelers.</p>
+<figure class="results">
+<figcaption><strong>How I segmented travel in Tableau</strong></figcaption>
+<dl class="segmentation">
+<div><dt>Business unit</dt><dd>Compare total travel cost and CO₂e across units.</dd></div>
+<div><dt>Traveler activity</dt><dd>Compare trips and CO₂e per traveling employee to put unit totals in context.</dd></div>
+<div><dt>Trip purpose</dt><dd>Compare CO₂e and out-of-policy rates by travel purpose.</dd></div>
+</dl>
+</figure>
+</section>
+
+<section aria-labelledby="findings">
+<h2 id="findings">What the segmentation revealed</h2>
+<p>The analysis showed why a review needs both totals and normalized measures. Comparing CO₂e per traveler alongside unit totals helped assess whether travel volume explained a large footprint. Comparing emissions with exception rates by trip purpose showed how purposes with similar exception rates could still warrant different levels of attention.</p>
+<p>We treated policy flags as signals for review. Trip distance and transportation mode can influence emissions, so the team recommended comparing similar trips before attributing differences to booking behavior or policy compliance.</p>
+</section>
+
+<section aria-labelledby="recommendations">
+<h2 id="recommendations">Recommendations</h2>
+<ol>
+<li><strong>Pilot rail where it fits the trip.</strong> Compare rail and air on door-to-door time, booking cost, and CO₂e before choosing routes for a pilot.</li>
+<li><strong>Investigate late bookings.</strong> Record when the travel need arose and when approval cleared to help identify avoidable delays.</li>
+<li><strong>Capture policy exception reasons at booking.</strong> Use the reasons to distinguish legitimate business needs from opportunities to improve the policy or booking process.</li>
+</ol>
+</section>
+
+<section class="project-highlight" aria-labelledby="contribution">
+<h2 id="contribution">My contribution</h2>
+<p>I built Tableau views to compare business-unit spending and emissions, trips and emissions per traveling employee, and emissions and out-of-policy rates by trip purpose. These views helped the team interpret where to investigate further and which comparisons to make before recommending policy changes.</p>
+</section>
+
+<section aria-labelledby="credits">
+<h2 id="credits">Team credits</h2>
+<ul>
+<li><strong>Jenny Labak</strong> — overall findings and policy compliance</li>
+<li><strong>Alexander Orsic</strong> — travel routes and transportation</li>
+<li><strong>David Flores</strong> — approval workflow and booking timing</li>
+<li><strong>Noah Juzenas</strong> — financial impact and recommendations</li>
+</ul>
+<p>The case study summarizes our capstone analysis at a qualitative level. The diagram describes the Tableau views using measure names and comparison categories.</p>
+</section>
+</main>
+<footer><div class="wrap"><span>Milly Cao · Portfolio</span><a href="../index.html">Back to home ↑</a></div></footer>
+</body>
+</html>
