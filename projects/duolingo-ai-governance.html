@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An analysis of Duolingo’s public AI risk disclosures, product safeguards, and board oversight.">
+<title>Duolingo AI Governance Analysis | Milly Cao</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.results { margin: 20px 0; padding: clamp(14px, 4vw, 28px); border: 1px solid var(--line); border-radius: 16px; background: white; }
+.results figcaption { margin-bottom: 18px; }
+.results figcaption strong { display: block; font-size: 1.15rem; }
+.results small { color: var(--muted); }
+.ranking { padding: 0; list-style: none; margin: 0 0 15px; }
+.ranking li + li { margin-top: 10px; }
+.bar-label { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; }
+.track { display: block; background: #eeebfa; border-radius: 5px; overflow: hidden; }
+.bar { display: block; width: var(--length); height: 12px; background: #6956a5; border-radius: inherit; }
+.article li + li { margin-top: 8px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+<a class="brand" href="../index.html"><span class="mark" aria-hidden="true">M</span>Milly Cao</a>
+<nav aria-label="Main navigation"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav>
+</div></header>
+<main id="main" class="article">
+<a class="back" href="../index.html#work">← Selected work</a>
+<div class="kicker">Business analytics · BDI 513 · Group 15</div>
+<h1>Duolingo AI Governance Analysis</h1>
+<p>Can investors and users evaluate Duolingo’s product-level AI safeguards from its public disclosures? Our team examined Duolingo Max, Video Call with Lily, and AI-assisted course production to assess what the company discloses about risks, safeguard outcomes, and board oversight.</p>
+
+<section aria-labelledby="method">
+<h2 id="method">Methodology</h2>
+<ol>
+<li><strong>Trace AI use and risk disclosures.</strong> We reviewed official product and investor materials and counted qualifying AI-risk words in Item 1A of Duolingo’s FY2021–FY2025 10-K filings. We categorized the words as regulatory or operational.</li>
+<li><strong>Look for measurable safeguards.</strong> For each product, we checked public documents for measures such as output error rates, safety incidents, test pass rates, or the share of AI-generated material reviewed by people. Learning-efficacy studies were outside this test.</li>
+<li><strong>Check oversight and business context.</strong> We coded the 2025 proxy statements of Duolingo and five U.S.-listed online-learning peers for explicit board or committee responsibility for AI. We followed up with Duolingo’s 2026 proxy and used earnings disclosures, a descriptive Nasdaq-adjusted event comparison, and financial benchmarks from Coursera and Udemy for context.</li>
+</ol>
+</section>
+
+<section aria-labelledby="findings">
+<h2 id="findings">AI risk disclosures grew, with no quantified safeguard outcomes in the review</h2>
+<p>Qualifying AI-risk disclosure rose from zero words in FY2021 to 1,754 in FY2025. Regulation made up 53.7% of the FY2025 total. Operational disclosures addressed risks such as model accuracy, privacy, copyright, and dependence on third-party providers.</p>
+<figure class="results">
+<figcaption><strong>AI risk disclosure by fiscal year</strong><small>Qualifying words in 10-K Risk Factors · Scale from 0 to 1,800 words</small></figcaption>
+<ul class="ranking">
+<li><div class="bar-label"><span>FY2021</span><strong>0</strong></div><span class="track" aria-hidden="true"><span class="bar" style="--length:0.0000%"></span></span></li>
+<li><div class="bar-label"><span>FY2022</span><strong>345</strong></div><span class="track" aria-hidden="true"><span class="bar" style="--length:19.1667%"></span></span></li>
+<li><div class="bar-label"><span>FY2023</span><strong>1,151</strong></div><span class="track" aria-hidden="true"><span class="bar" style="--length:63.9444%"></span></span></li>
+<li><div class="bar-label"><span>FY2024</span><strong>1,679</strong></div><span class="track" aria-hidden="true"><span class="bar" style="--length:93.2778%"></span></span></li>
+<li><div class="bar-label"><span>FY2025</span><strong>1,754</strong></div><span class="track" aria-hidden="true"><span class="bar" style="--length:97.4444%"></span></span></li>
+</ul>
+<small>Source — BDI 513 Group 15 final presentation, slide 4.</small>
+</figure>
+<figure class="results">
+<figcaption><strong>What Duolingo disclosed in FY2025</strong><small>Share of 1,754 qualifying words · Scale from 0% to 100%</small></figcaption>
+<ul class="ranking">
+<li><div class="bar-label"><span>AI regulation</span><strong>53.7% (942 words)</strong></div><span class="track" aria-hidden="true"><span class="bar" style="--length:53.7000%"></span></span></li>
+<li><div class="bar-label"><span>AI use and operational risks</span><strong>46.3% (812 words)</strong></div><span class="track" aria-hidden="true"><span class="bar" style="--length:46.3000%"></span></span></li>
+</ul>
+<small>Source — BDI 513 Group 15 final presentation, slide 4.</small>
+</figure>
+<ul>
+<li><strong>0 of 3 products:</strong> The materials reviewed gave no quantified safeguard outcomes. Max raised output accuracy and model-provider risks, Lily raised conversation privacy and live-reply safety risks, and AI-assisted course production raised content quality and human review questions.</li>
+<li><strong>0 of 6 proxies:</strong> No 2025 proxy in the sample explicitly assigned AI oversight to a board or committee. The same disclosure gap remained in Duolingo’s 2026 proxy.</li>
+<li><strong>Business and market signals:</strong> Gross margin declined from 72.8% in FY2024 to 72.2% in FY2025. Management cited Video Call AI costs and a shift toward advertising. The two-day Nasdaq-adjusted return around the AI-first memo was +0.41%, compared with +20.10% on the earnings announcement day. These returns are descriptive and were not tested for statistical significance.</li>
+</ul>
+<p>The findings describe what an outside reader can verify from the documents reviewed. Internal safeguards and oversight were outside the scope of the study.</p>
+</section>
+
+<section aria-labelledby="recommendations">
+<h2 id="recommendations">Recommendations</h2>
+<ol>
+<li><strong>Assign AI oversight in a committee charter.</strong> Have the General Counsel report annually on the charter and make the responsibility explicit in the next proxy statement.</li>
+<li><strong>Test Max and Lily outputs.</strong> Have the Head of AI report sampled response error rates and safety incidents to the Audit Committee each quarter.</li>
+<li><strong>Track conversation data safeguards.</strong> Have the Chief Privacy Officer report transcript deletion compliance and privacy incidents quarterly.</li>
+<li><strong>Review AI-assisted courses before launch.</strong> Have the Senior Director of Learning Design report the share of content human-reviewed before launch and learner-reported errors per 10,000 exercises. Report at each launch and quarterly.</li>
+</ol>
+</section>
+
+<section aria-labelledby="contribution">
+<h2 id="contribution">My contribution</h2>
+<p>I focused on two parts of the disclosure review. I counted AI-risk language in Duolingo’s 10-K Risk Factors and separated regulatory disclosures from operational risks. I also compared the disclosures for Max, Video Call with Lily, and AI-assisted course production with the measurable safeguard outcomes we looked for. I presented those findings on slides 4 and 5.</p>
+</section>
+
+<section aria-labelledby="credits">
+<h2 id="credits">Team credits</h2>
+<p>Pineapple Cake, BDI 513 Group 15. Yongli presented AI exposure and recommendations. Kai presented board oversight and financial evidence. Yifan presented market evidence, peer comparisons, and the integrated findings. I presented the corporate disclosure and product safeguard analysis.</p>
+<p>Sources — Group 15’s <cite>AI Governance at Duolingo</cite> final presentation and presentation script.</p>
+</section>
+</main>
+<footer><div class="wrap"><span>Milly Cao · Portfolio</span><a href="../index.html">Back to home ↑</a></div></footer>
+</body>
+</html>
