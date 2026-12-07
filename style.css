@@ -60,3 +60,57 @@ th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 [hidden]{display:none!important}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.theme-mint{
+  --cover:#d8ede0;--accent:#f0fff6;--project-ink:#225941;--project-bar:#3c7c60;
+}
+.theme-lavender{
+  --cover:#ddd7fc;--accent:#f7f4ff;--project-ink:#4d3885;--project-bar:#6956a5;
+}
+.theme-sky{
+  --cover:#d7eafb;--accent:#f2f8ff;--project-ink:#245477;--project-bar:#427da4;
+}
+
+.project header,
+.project-intro{background:var(--cover)}
+.project .mark,
+.project .button{background:var(--project-ink)}
+.project .button:hover{filter:brightness(.86)}
+.project-intro{
+  padding:clamp(20px,5vw,38px);
+  border-radius:16px;
+}
+.project-intro .kicker,
+.project .back,
+.project section h2,
+.project .bar-label strong{color:var(--project-ink)}
+.project section h2{
+  border-inline-start:4px solid var(--project-bar);
+  padding-inline-start:12px;
+}
+.project-highlight{
+  background:var(--accent);
+  border:1px solid var(--cover);
+  border-radius:16px;
+  padding:18px clamp(14px,4vw,28px) 22px;
+  margin-top:30px;
+}
+.project-highlight h2:first-child{margin-top:0}
+.project .results{
+  background:var(--accent);
+  border:1px solid var(--cover);
+  border-radius:16px;
+  margin:20px 0;
+  padding:clamp(14px,4vw,28px);
+}
+.project .results figcaption{margin-bottom:18px}
+.project .results figcaption strong{display:block;font-size:1.15rem}
+.project .results small{color:var(--muted)}
+.project .ranking{list-style:none;margin:0 0 15px;padding:0}
+.project .ranking li+li{margin-top:10px}
+.project .bar-label{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
+.project .track,.project .bar{display:block;border-radius:5px}
+.project .track{background:var(--cover);overflow:hidden}
+.project .bar{width:var(--length);height:12px;background:var(--project-bar)}
+.project .shortlist li:nth-child(-n+3) .bar{background:var(--project-ink)}
+.project .article li+li{margin-top:8px}
