@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A county-level analysis of where a public EV charging network operator should investigate expansion in California.">
+<title>California EV Charging Expansion Analysis | Milly Cao</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.results { margin: 20px 0; padding: clamp(14px, 4vw, 28px); border: 1px solid var(--line); border-radius: 16px; background: white; }
+.results figcaption { margin-bottom: 18px; }
+.results figcaption strong { display: block; font-size: 1.15rem; }
+.results small { color: var(--muted); }
+.ranking { padding: 0; list-style: none; margin: 0 0 15px; }
+.ranking li + li { margin-top: 10px; }
+.bar-label { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; }
+.track { display: block; background: #eeebfa; border-radius: 5px; overflow: hidden; }
+.bar { display: block; width: var(--length); height: 12px; background: #6956a5; border-radius: inherit; }
+.ranking li:nth-child(-n+3) .bar { background: #45357b; }
+.article li + li { margin-top: 8px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+<a class="brand" href="../index.html"><span class="mark" aria-hidden="true">M</span>Milly Cao</a>
+<nav aria-label="Main navigation"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav>
+</div></header>
+<main id="main" class="article">
+<a class="back" href="../index.html#work">← Selected work</a>
+<div class="kicker">Business analytics · BADM 554 · Team 07</div>
+<h1>California EV Charging Expansion Analysis</h1>
+<p>Which California counties should a public charging network operator investigate first? Our team compared plug-in EV registrations with existing public charging capacity to identify where the operator should validate demand and site access.</p>
+
+<section aria-labelledby="findings">
+<h2 id="findings">Sutter, Contra Costa, and Yuba ranked highest</h2>
+<p>Sutter had the highest ratio at 79.57 EVs per port. Contra Costa ranked second with 69.92 despite having a much larger network of 1,207 public ports. Yuba ranked third at 65.92 and had the highest annualized plug-in EV growth among the five counties shown, at 42.08% from 2020 to 2025.</p>
+<figure class="results">
+<figcaption><strong>Registered plug-in EVs per public charging port</strong><small>Top five eligible California counties · Scale from 0 to 80 EVs per port</small></figcaption>
+<ol class="ranking">
+<li><div class="bar-label"><span>Sutter</span><strong>79.57</strong></div><span class="track" aria-hidden="true"><span class="bar" style="--length:99.4625%"></span></span></li>
+<li><div class="bar-label"><span>Contra Costa</span><strong>69.92</strong></div><span class="track" aria-hidden="true"><span class="bar" style="--length:87.4%"></span></span></li>
+<li><div class="bar-label"><span>Yuba</span><strong>65.92</strong></div><span class="track" aria-hidden="true"><span class="bar" style="--length:82.4%"></span></span></li>
+<li><div class="bar-label"><span>Riverside</span><strong>49.14</strong></div><span class="track" aria-hidden="true"><span class="bar" style="--length:61.425%"></span></span></li>
+<li><div class="bar-label"><span>San Joaquin</span><strong>47.57</strong></div><span class="track" aria-hidden="true"><span class="bar" style="--length:59.4625%"></span></span></li>
+</ol>
+<small>Source: BADM 554 Team 07 final presentation, slide 2. Uses 2025 registrations and September 2026 port counts. Eligible counties had at least one public, operational Level 2 or DC fast charging port.</small>
+</figure>
+<p>We recommended checking charger utilization and how easily drivers can reach potential sites in the top three counties. The county ratio serves as an initial screening measure. It cannot show how often an existing port is used or where within a county drivers need more access.</p>
+</section>
+
+<section aria-labelledby="method">
+<h2 id="method">Methodology</h2>
+<ol>
+<li><strong>Build a county-level dataset.</strong> We summarized four sources across California’s 58 counties: vehicle registrations, charging stations, Caltrans traffic count points, and county housing counts. We joined the summaries on the five-digit county FIPS code.</li>
+<li><strong>Resolve ZIP boundaries.</strong> When a ZIP area crossed county lines, we used the county with the largest geographic overlap. We broke ties using the smaller FIPS code and flagged unmatched stations.</li>
+<li><strong>Validate the joins.</strong> The team compared four member handoffs against both county fact tables. The final reconciliation found zero missing keys, duplicate keys, or differing values in the comparisons.</li>
+<li><strong>Rank and contextualize.</strong> We divided registered plug-in EVs by eligible public ports. After peer review, the team added one-, three-, and five-year annualized growth measures for plug-in EVs and all vehicles. Growth provided context for the shortlist, which was ranked by EVs per port.</li>
+</ol>
+</section>
+
+<section aria-labelledby="contribution">
+<h2 id="contribution">My contribution</h2>
+<p>I used SQL and BigQuery to join California charging-station records with county-level data using geographic identifiers. I performed reconciliation checks to find unmatched station records and inconsistent geographic mappings, helping prepare the dataset for county-level comparisons.</p>
+</section>
+<section aria-labelledby="credits">
+<h2 id="credits">Team credits</h2>
+<p>DataBridge, BADM 554 AN1 Team 07: Jiayue Zhang, Nattacha Pensangon, Milly Cao, and Yifan Wang. The methodology and findings on this page come from our team’s final presentation.</p>
+</section>
+</main>
+<footer><div class="wrap"><span>Milly Cao · Portfolio</span><a href="../index.html">Back to home ↑</a></div></footer>
+</body>
+</html>
