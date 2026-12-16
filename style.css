@@ -233,3 +233,7 @@ th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
   border-radius:16px;
 }
 .logistics-image figcaption{color:var(--muted);font-size:.85rem;margin-top:5px}
+
+.theme-sage{
+  --cover:#e3eac4;--accent:#f7faed;--project-ink:#435527;--project-bar:#70844b;
+}
