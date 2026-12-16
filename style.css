@@ -209,3 +209,27 @@ th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
   .evaluation-matrix,.research-flow{grid-template-columns:1fr}
   .research-flow li:not(:last-child)::after{display:none}
 }
+
+.theme-teal{
+  --cover:#a9dcd2;--accent:#edf8f5;--project-ink:#154f45;--project-bar:#3c796c;
+}
+.card.theme-teal .cover{background-color:#a9dcd2}
+.card.theme-teal .cover span{color:var(--project-ink);border-color:var(--project-ink);box-shadow:7px 7px 0 var(--project-ink)}
+.logistics-gallery{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-start;
+  gap:16px;
+  margin-top:22px;
+}
+.logistics-image{width:min(100%,280px);margin:0}
+.logistics-image img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:175px;
+  object-fit:contain;
+  object-position:left center;
+  border-radius:16px;
+}
+.logistics-image figcaption{color:var(--muted);font-size:.85rem;margin-top:5px}
