@@ -19,4 +19,6 @@ I used ChatGPT Codex to build and update this portfolio website.
 ## My part
 
 I chose the projects and provided the information, files, and photos. I reviewed the pages and asked Codex to change the content and layout. I checked the final website before publishing.
+## Codex Session
 
+- Portfolio website development: https://chatgpt.com/s/cx_6b222a68ae408191b98268e661c26a04
