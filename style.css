@@ -131,3 +131,19 @@ th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
 }
 .segmentation dt{color:var(--project-ink);font-weight:750}
 .segmentation dd{margin:4px 0 0}
+
+.theme-rose{
+  --cover:#f3d9e6;--accent:#fff2f8;--project-ink:#762953;--project-bar:#a84f7c;
+}
+.schema-fact{
+  background:var(--project-ink);
+  border-radius:9px;
+  color:white;
+  padding:12px;
+  margin-bottom:12px;
+}
+.project .schema-fact p{color:inherit}
+.project.theme-rose table + p{margin-top:14px}
+@media(max-width:580px){
+  .project.theme-rose th,.project.theme-rose td{padding:6px 4px;font-size:.82rem}
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A Python and DuckDB ETL case study on rental-grain modeling, duplicate loads, and warehouse validation.">
+<title>Building and Validating an ETL Pipeline | Milly Cao</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="project theme-rose">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+<a class="brand" href="../index.html"><span class="mark" aria-hidden="true">M</span>Milly Cao</a>
+<nav aria-label="Main navigation"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav>
+</div></header>
+<main id="main" class="article">
+<a class="back" href="../index.html#work">← Selected work</a>
+<div class="project-intro">
+<div class="kicker">Data engineering · Python · DuckDB</div>
+<h1>Building and Validating an ETL Pipeline</h1>
+<p>Could a film-rental warehouse produce the same results when loaded twice and be rebuilt from saved extracts? In my M6a assignment, I used Python, pandas, and DuckDB to build a star schema and diagnose a load that doubled reported revenue on its second run.</p>
+</div>
+
+<section aria-labelledby="schema">
+<h2 id="schema">The rental star schema</h2>
+<p>I opened the Pagila source read-only and saved seven unchanged tables as Parquet. During transformation, I joined rentals to films through inventory, derived date keys from UTC rental timestamps, and totaled payments by rental before joining them to the fact table. Rental 4591 had six payments, so joining payments directly would have broken the one-row-per-rental grain.</p>
+<figure class="results">
+<figcaption><strong>Three dimensions joined to one rental fact</strong><small>Row counts from the notebook’s first reference build</small></figcaption>
+<div class="schema-fact">
+<strong><code>fact_rental</code> · 16,044 rows</strong>
+<p>One row per <code>rental_key</code>. Measures are total payment amount and elapsed rental days.</p>
+</div>
+<dl class="segmentation">
+<div><dt><code>dim_customer</code></dt><dd>599 customers<br>Joins on <code>customer_key</code></dd></div>
+<div><dt><code>dim_film</code></dt><dd>1,000 films<br>Joins on <code>film_key</code></dd></div>
+<div><dt><code>dim_date</code></dt><dd>41 UTC rental dates<br>Joins on <code>date_key</code></dd></div>
+</dl>
+</figure>
+</section>
+
+<section aria-labelledby="bug">
+<h2 id="bug">Why the second load doubled revenue</h2>
+<p>The starter pipeline recreated the dimensions but left the existing fact table in place. <code>CREATE TABLE IF NOT EXISTS</code> left the table intact, and an unconditional <code>INSERT INTO</code> appended the entire batch again. The fact row count and revenue doubled while the number of distinct rental keys stayed at 16,044.</p>
+<table>
+<caption>Actual fact-table checks from notebook Parts A and B</caption>
+<thead><tr><th scope="col">Load</th><th scope="col">Rows</th><th scope="col">Distinct keys</th><th scope="col">Revenue</th></tr></thead>
+<tbody>
+<tr><th scope="row">Starter 1</th><td>16,044</td><td>16,044</td><td>67,416.51</td></tr>
+<tr><th scope="row">Starter 2</th><td>32,088</td><td>16,044</td><td>134,833.02</td></tr>
+<tr><th scope="row">Fixed 1</th><td>16,044</td><td>16,044</td><td>67,416.51</td></tr>
+<tr><th scope="row">Fixed 2</th><td>16,044</td><td>16,044</td><td>67,416.51</td></tr>
+</tbody>
+</table>
+<p>I first removed existing duplicates with <code>ROW_NUMBER()</code> partitioned by rental key. I then used <code>WHERE NOT EXISTS</code> to insert only keys missing from the fact table. Both corrected runs returned the same row count, distinct-key count, and revenue.</p>
+</section>
+
+<section aria-labelledby="validation">
+<h2 id="validation">How I verified the reference pipeline</h2>
+<p>In Part C, I tested a separate full-refresh loader that replaced all four warehouse tables inside a transaction. I compared its first build, repeat load, and rebuild from Parquet.</p>
+<table>
+<caption>Actual counts from notebook Part C</caption>
+<thead><tr><th scope="col">Table</th><th scope="col">First build</th><th scope="col">Repeat</th><th scope="col">Rebuilt</th></tr></thead>
+<tbody>
+<tr><th scope="row">Customers</th><td>599</td><td>599</td><td>599</td></tr>
+<tr><th scope="row">Films</th><td>1,000</td><td>1,000</td><td>1,000</td></tr>
+<tr><th scope="row">Dates</th><td>41</td><td>41</td><td>41</td></tr>
+<tr><th scope="row">Rentals</th><td>16,044</td><td>16,044</td><td>16,044</td></tr>
+</tbody>
+</table>
+<p>Both count comparisons returned <code>True</code>. The first reference build also returned 16,044 distinct rental keys and 67,416.51 in revenue. The rebuild used the seven saved Parquet extracts without a new source extraction. The source SHA-256 matched before and after the work, and DuckDB refused a write attempt on the read-only connection.</p>
+</section>
+
+<section class="project-highlight" aria-labelledby="contribution">
+<h2 id="contribution">My contribution</h2>
+<p>I compared both starter runs, identified the append bug, and tested an insert-only repair with ChatGPT-assisted debugging. I then executed the separate reference pipeline and verified its repeat-load counts, rebuild counts, rental grain, and source safeguards.</p>
+</section>
+</main>
+<footer><div class="wrap"><span>Milly Cao · Portfolio</span><a href="../index.html">Back to home ↑</a></div></footer>
+</body>
+</html>
